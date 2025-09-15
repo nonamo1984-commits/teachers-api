@@ -44,6 +44,7 @@ app.use('/docs', swaggerUi.serve, swaggerUi.setup(openapiSpec));
 // Health/version endpoints
 app.get('/healthz', (req, res) => res.json({ ok: true }));
 app.get('/version', (req, res) => res.json({ version: '1.0.0' }));
+app.get('/', (req, res) => res.send('Teachers API is running. Try GET /healthz')); 
 app.get('/me', requireAuth, (req, res) => {
   res.json({ id: req.user?.sub || null, username: req.user?.username || null, role: req.user?.role || null });
 });
